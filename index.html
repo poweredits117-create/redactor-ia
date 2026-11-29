@@ -139,7 +139,7 @@
     </header>
 
     <div id="zonaChat">
-        <div class="mensaje ia">¡Hola! Soy tu asistente de inteligencia artificial. Pregúntame cualquier duda, pídeme que te explique un tema, te ayude con deberes o te dé ideas. ¿En qué te ayudo hoy?</div>
+        <div class="mensaje ia">¡Hola! Soy tu asistente de inteligencia artificial. Pregúntame cualquier duda y te ayudo al instante.</div>
     </div>
 
     <div class="zona-escritura">
@@ -148,16 +148,11 @@
     </div>
 
     <script>
-        // Historial para que la IA recuerde de qué estáis hablando
-        let historial = [
-            { role: "system", content: "Eres un asistente de inteligencia artificial útil, claro, cercano y muy inteligente. Respondes siempre en español y ayudas con cualquier duda, estudio, programación o tema general de forma directa y fácil de entender." }
-        ];
-
+        let memoriaChat = "";
         const zonaChat = document.getElementById("zonaChat");
         const inputMensaje = document.getElementById("inputMensaje");
         const btnEnviar = document.getElementById("btnEnviar");
 
-        // Ajustar altura del cuadro de texto al escribir
         inputMensaje.addEventListener("input", function() {
             this.style.height = "auto";
             this.style.height = (this.scrollHeight) + "px";
@@ -183,40 +178,38 @@
             const texto = inputMensaje.value.trim();
             if (!texto) return;
 
-            // Mostrar mensaje del usuario
             agregarBurbuja(texto, "usuario");
             inputMensaje.value = "";
             inputMensaje.style.height = "46px";
             btnEnviar.disabled = true;
 
-            historial.push({ role: "user", content: texto });
-
-            // Burbuja temporal de carga
             const burbujaCarga = agregarBurbuja("Pensando... ⏳", "ia");
 
+            // Construimos el contexto para que recuerde lo anterior sin bloquear el servidor
+            const contexto = memoriaChat 
+                ? `Conversación previa:\n${memoriaChat}\nUsuario: ${texto}\nAsistente (responde en español de forma clara):`
+                : `Eres un asistente de IA muy útil y claro. Responde en español a esta pregunta: ${texto}`;
+
+            const urlPeticion = `https://pollinations.ai{encodeURIComponent(contexto)}?seed=${Math.floor(Math.random() * 10000)}`;
+
             try {
-                const respuesta = await fetch("https://pollinations.ai", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        messages: historial,
-                        model: "openai"
-                    })
-                });
+                const respuesta = await fetch(urlPeticion);
 
                 if (!respuesta.ok) {
-                    throw new Error("Fallo en la respuesta");
+                    throw new Error("Servidor ocupado");
                 }
 
                 const respuestaTexto = await respuesta.text();
                 burbujaCarga.innerText = respuestaTexto;
-                historial.push({ role: "assistant", content: respuestaTexto });
+                
+                // Guardamos en memoria los últimos mensajes
+                memoriaChat += `\nUsuario: ${texto}\nAsistente: ${respuestaTexto}`;
+                if (memoriaChat.length > 1500) {
+                    memoriaChat = memoriaChat.slice(-1500);
+                }
 
             } catch (error) {
-                burbujaCarga.innerText = "❌ Hubo un problema de conexión. Intenta enviar tu pregunta de nuevo.";
-                historial.pop();
+                burbujaCarga.innerText = "❌ El servidor gratuito está saturado ahora mismo. Espera 3 segundos y vuelve a darle a enviar.";
             } finally {
                 btnEnviar.disabled = false;
                 zonaChat.scrollTop = zonaChat.scrollHeight;
@@ -224,7 +217,7 @@
         }
 
         function limpiarChat() {
-            historial = [historial];
+            memoriaChat = "";
             zonaChat.innerHTML = '<div class="mensaje ia">Chat reiniciado. ¿Qué quieres preguntarme ahora?</div>';
         }
     </script>
