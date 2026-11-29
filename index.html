@@ -2,8 +2,8 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Redactor IA Pro | Tu Asistente de Inteligencia Artificial</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Asistente IA | Chat Inteligente</title>
     <style>
         * {
             box-sizing: border-box;
@@ -15,241 +15,219 @@
             background-color: #0f172a;
             color: #f8fafc;
             display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px;
+            flex-direction: column;
+            height: 100dvh;
+            overflow: hidden;
         }
-        .contenedor {
-            background: #1e293b;
-            max-width: 600px;
-            width: 100%;
-            padding: 28px;
-            border-radius: 16px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-            border: 1px solid #334155;
-        }
-        .badge {
-            display: inline-block;
-            background: #3b82f620;
-            color: #60a5fa;
-            font-size: 12px;
-            font-weight: 700;
-            padding: 4px 10px;
-            border-radius: 20px;
-            margin-bottom: 10px;
-            border: 1px solid #3b82f640;
-        }
-        h1 {
-            font-size: 24px;
-            margin-bottom: 6px;
-            color: #ffffff;
-        }
-        p.subtitulo {
-            font-size: 14px;
-            color: #94a3b8;
-            margin-bottom: 22px;
-        }
-        .grupo {
-            margin-bottom: 16px;
-        }
-        label {
-            display: block;
-            font-size: 13px;
-            font-weight: 600;
-            color: #cbd5e1;
-            margin-bottom: 6px;
-        }
-        input, select, textarea {
-            width: 100%;
-            padding: 12px;
-            background-color: #0f172a;
-            border: 1px solid #334155;
-            border-radius: 10px;
-            color: #ffffff;
-            font-size: 15px;
-            outline: none;
-        }
-        input:focus, select:focus, textarea:focus {
-            border-color: #3b82f6;
-        }
-        textarea {
-            resize: vertical;
-            min-height: 90px;
-        }
-        .ayuda-api {
-            font-size: 12px;
-            color: #94a3b8;
-            margin-top: 5px;
-        }
-        .ayuda-api a {
-            color: #60a5fa;
-            text-decoration: none;
-        }
-        button {
-            width: 100%;
-            padding: 14px;
-            background: linear-gradient(135deg, #2563eb, #7c3aed);
-            color: white;
-            font-size: 16px;
-            font-weight: 700;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            margin-top: 8px;
-            transition: opacity 0.2s;
-        }
-        button:hover {
-            opacity: 0.9;
-        }
-        button:disabled {
-            background: #475569;
-            cursor: not-allowed;
-        }
-        .caja-respuesta {
-            margin-top: 24px;
-            background: #0f172a;
-            border: 1px solid #334155;
-            border-radius: 12px;
-            padding: 18px;
-            display: none;
-        }
-        .cabecera-respuesta {
+        header {
+            background-color: #1e293b;
+            padding: 14px 20px;
+            border-bottom: 1px solid #334155;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 12px;
-            border-bottom: 1px solid #1e293b;
-            padding-bottom: 8px;
         }
-        .cabecera-respuesta span {
-            font-size: 12px;
+        .titulo-app {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .punto-verde {
+            width: 10px;
+            height: 10px;
+            background-color: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #10b981;
+        }
+        header h1 {
+            font-size: 18px;
             font-weight: 700;
-            color: #60a5fa;
-            text-transform: uppercase;
+            color: #ffffff;
         }
-        .btn-copiar {
-            width: auto;
-            padding: 5px 12px;
-            font-size: 12px;
+        .btn-limpiar {
             background: #334155;
-            margin: 0;
+            color: #cbd5e1;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
         }
-        #textoResultado {
+        #zonaChat {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .mensaje {
+            max-width: 85%;
+            padding: 12px 16px;
+            border-radius: 16px;
             font-size: 15px;
-            line-height: 1.6;
-            color: #e2e8f0;
+            line-height: 1.5;
             white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .mensaje.usuario {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+        .mensaje.ia {
+            background-color: #1e293b;
+            color: #e2e8f0;
+            align-self: flex-start;
+            border: 1px solid #334155;
+            border-bottom-left-radius: 4px;
+        }
+        .zona-escritura {
+            background-color: #1e293b;
+            padding: 12px 16px;
+            border-top: 1px solid #334155;
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+        }
+        textarea {
+            flex: 1;
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 20px;
+            padding: 12px 16px;
+            color: #ffffff;
+            font-size: 15px;
+            resize: none;
+            max-height: 120px;
+            min-height: 46px;
+            outline: none;
+        }
+        textarea:focus {
+            border-color: #3b82f6;
+        }
+        #btnEnviar {
+            background: #2563eb;
+            color: white;
+            border: none;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        #btnEnviar:disabled {
+            background: #475569;
+            cursor: not-allowed;
         }
     </style>
 </head>
 <body>
 
-    <div class="contenedor">
-        <span class="badge">✨ Potenciado por Gemini IA</span>
-        <h1>Redactor IA Pro</h1>
-        <p class="subtitulo">Genera textos, guiones virales y correos en segundos con inteligencia artificial.</p>
-
-        <div class="grupo">
-            <label for="apiKey">Tu Clave API de Google Gemini (Gratuita):</label>
-            <input type="password" id="apiKey" placeholder="Pega aquí tu clave (empieza por AIza...)">
-            <p class="ayuda-api">Consigue tu clave gratis en <a href="https://google.com" target="_blank">Google AI Studio</a>. Se guarda solo en tu móvil.</p>
+    <header>
+        <div class="titulo-app">
+            <div class="punto-verde"></div>
+            <h1>Mi Asistente IA</h1>
         </div>
+        <button class="btn-limpiar" onclick="limpiarChat()">Nuevo chat</button>
+    </header>
 
-        <div class="grupo">
-            <label for="tipoContenido">¿Qué quieres crear hoy?</label>
-            <select id="tipoContenido">
-                <option value="Un guion viral corto para TikTok o Reels (máximo 45 segundos) con un gancho potente al principio sobre:">🎬 Guion viral para TikTok / Reels</option>
-                <option value="Un correo electrónico profesional, persuasivo y bien estructurado sobre:">✉️ Correo electrónico profesional</option>
-                <option value="Un resumen claro con los 5 puntos clave más importantes sobre:">📚 Resumen rápido de un tema</option>
-                <option value="3 ideas de negocio rentables y fáciles de empezar hoy en día relacionadas con:">💡 Ideas de negocio y emprendimiento</option>
-            </select>
-        </div>
+    <div id="zonaChat">
+        <div class="mensaje ia">¡Hola! Soy tu asistente de inteligencia artificial. Pregúntame cualquier duda, pídeme que te explique un tema, te ayude con deberes o te dé ideas. ¿En qué te ayudo hoy?</div>
+    </div>
 
-        <div class="grupo">
-            <label for="tema">Escribe el tema o lo que necesitas:</label>
-            <textarea id="tema" placeholder="Ej: Cómo ahorrar dinero siendo joven, o una disculpa por llegar tarde a una reunión..."></textarea>
-        </div>
-
-        <button id="btnGenerar" onclick="generarTexto()">Generar con IA ✨</button>
-
-        <div class="caja-respuesta" id="cajaRespuesta">
-            <div class="cabecera-respuesta">
-                <span>Resultado generado</span>
-                <button class="btn-copiar" onclick="copiarTexto()">Copiar texto</button>
-            </div>
-            <div id="textoResultado"></div>
-        </div>
+    <div class="zona-escritura">
+        <textarea id="inputMensaje" rows="1" placeholder="Escribe cualquier pregunta aquí..." onkeydown="detectarEnter(event)"></textarea>
+        <button id="btnEnviar" onclick="enviarMensaje()">➤</button>
     </div>
 
     <script>
-        // Cargar API Key guardada en el navegador si ya la puso antes
-        window.onload = function() {
-            const claveGuardada = localStorage.getItem("gemini_api_key");
-            if (claveGuardada) {
-                document.getElementById("apiKey").value = claveGuardada;
+        // Historial para que la IA recuerde de qué estáis hablando
+        let historial = [
+            { role: "system", content: "Eres un asistente de inteligencia artificial útil, claro, cercano y muy inteligente. Respondes siempre en español y ayudas con cualquier duda, estudio, programación o tema general de forma directa y fácil de entender." }
+        ];
+
+        const zonaChat = document.getElementById("zonaChat");
+        const inputMensaje = document.getElementById("inputMensaje");
+        const btnEnviar = document.getElementById("btnEnviar");
+
+        // Ajustar altura del cuadro de texto al escribir
+        inputMensaje.addEventListener("input", function() {
+            this.style.height = "auto";
+            this.style.height = (this.scrollHeight) + "px";
+        });
+
+        function detectarEnter(e) {
+            if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                enviarMensaje();
             }
-        };
+        }
 
-        async function generarTexto() {
-            const apiKey = document.getElementById("apiKey").value.trim();
-            const tipo = document.getElementById("tipoContenido").value;
-            const tema = document.getElementById("tema").value.trim();
-            const btn = document.getElementById("btnGenerar");
-            const caja = document.getElementById("cajaRespuesta");
-            const resultado = document.getElementById("textoResultado");
+        function agregarBurbuja(texto, tipo) {
+            const div = document.createElement("div");
+            div.className = `mensaje ${tipo}`;
+            div.innerText = texto;
+            zonaChat.appendChild(div);
+            zonaChat.scrollTop = zonaChat.scrollHeight;
+            return div;
+        }
 
-            if (!apiKey) {
-                alert("Por favor, pega tu clave API gratuita de Google AI Studio primero.");
-                return;
-            }
-            if (!tema) {
-                alert("Escribe sobre qué tema quieres que escriba la IA.");
-                return;
-            }
+        async function enviarMensaje() {
+            const texto = inputMensaje.value.trim();
+            if (!texto) return;
 
-            // Guardar la clave en el navegador del usuario para no tener que pegarla cada vez
-            localStorage.setItem("gemini_api_key", apiKey);
+            // Mostrar mensaje del usuario
+            agregarBurbuja(texto, "usuario");
+            inputMensaje.value = "";
+            inputMensaje.style.height = "46px";
+            btnEnviar.disabled = true;
 
-            // Estado de carga
-            btn.disabled = true;
-            btn.innerText = "Pensando... ⏳";
-            caja.style.display = "block";
-            resultado.innerText = "Conectando con la inteligencia artificial...";
+            historial.push({ role: "user", content: texto });
 
-            const promptCompleto = `${tipo} ${tema}. Responde en español de forma clara y directa.`;
+            // Burbuja temporal de carga
+            const burbujaCarga = agregarBurbuja("Pensando... ⏳", "ia");
 
             try {
-                const respuesta = await fetch(`https://googleapis.com{apiKey}`, {
+                const respuesta = await fetch("https://pollinations.ai", {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json"
                     },
                     body: JSON.stringify({
-                        contents: [{
-                            parts: [{ text: promptCompleto }]
-                        }]
+                        messages: historial,
+                        model: "openai"
                     })
                 });
 
-                const datos = await respuesta.json();
-
-                if (datos.error) {
-                    resultado.innerText = "❌ Error de la API: " + datos.error.message;
-                } else {
-                    const textoIA = datos.candidates[0].content.parts[0].text;
-                    resultado.innerText = textoIA;
+                if (!respuesta.ok) {
+                    throw new Error("Fallo en la respuesta");
                 }
+
+                const respuestaTexto = await respuesta.text();
+                burbujaCarga.innerText = respuestaTexto;
+                historial.push({ role: "assistant", content: respuestaTexto });
+
             } catch (error) {
-                resultado.innerText = "❌ Error de conexión. Comprueba tu internet o tu clave API.";
+                burbujaCarga.innerText = "❌ Hubo un problema de conexión. Intenta enviar tu pregunta de nuevo.";
+                historial.pop();
             } finally {
-                btn.disabled = false;
-                btn.innerText = "Generar con IA ✨";
+                btnEnviar.disabled = false;
+                zonaChat.scrollTop = zonaChat.scrollHeight;
             }
         }
 
-        function copiarTexto() {
-            const texto = document.getElementById("textoResultado").innerText;
-            navigator.clipboard.writeText(texto);
-            alert("¡Texto copiado al portapapeles!");
+        function limpiarChat() {
+            historial = [historial];
+            zonaChat.innerHTML = '<div class="mensaje ia">Chat reiniciado. ¿Qué quieres preguntarme ahora?</div>';
         }
+    </script>
+
+</body>
+</html>
